@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc nghiệm Tiếng Anh 9 - Unit 3</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Nunito',sans-serif}
+body{background:#0f172a;color:#e2e8f0;overflow-x:hidden}
+.app{min-height:100%;width:100%;background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%);padding:16px}
+.screen{display:none;max-width:800px;margin:0 auto;animation:fadeUp .4s ease}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.logo{text-align:center;margin-bottom:24px}
+.logo h1{font-size:28px;font-weight:900;background:linear-gradient(135deg,#38bdf8,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.5px}
+.logo p{color:#94a3b8;font-size:14px;margin-top:4px}
+
+.card{background:rgba(30,41,59,.8);border:1px solid rgba(99,102,241,.2);border-radius:16px;padding:24px;backdrop-filter:blur(10px)}
+.card-glow{box-shadow:0 0 40px rgba(99,102,241,.1)}
+
+input[type=text]{width:100%;padding:12px 16px;background:rgba(15,23,42,.6);border:2px solid rgba(99,102,241,.3);border-radius:10px;color:#e2e8f0;font-size:16px;font-family:inherit;outline:none;transition:.2s}
+input[type=text]:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(129,140,248,.15)}
+input[type=text]::placeholder{color:#64748b}
+label{display:block;font-weight:700;margin-bottom:6px;color:#c4b5fd;font-size:14px}
+.field{margin-bottom:16px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 28px;border:none;border-radius:10px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:.2s;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 4px 15px rgba(99,102,241,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(99,102,241,.4)}
+.btn-secondary{background:rgba(99,102,241,.15);color:#a5b4fc;border:1px solid rgba(99,102,241,.3)}
+.btn-secondary:hover{background:rgba(99,102,241,.25)}
+.btn-danger{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
+.btn-danger:hover{background:rgba(239,68,68,.25)}
+.btn:active{transform:scale(.97)}
+
+.progress-bar{height:6px;background:rgba(99,102,241,.15);border-radius:99px;margin-bottom:16px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#6366f1,#c084fc);border-radius:99px;transition:width .3s}
+
+.q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.q-num{font-size:13px;color:#818cf8;font-weight:700;background:rgba(99,102,241,.15);padding:4px 12px;border-radius:99px}
+.q-counter{font-size:13px;color:#94a3b8}
+
+.q-word{font-size:22px;font-weight:800;color:#fff;margin-bottom:16px;padding:12px 0;text-align:center;border-bottom:1px solid rgba(99,102,241,.15)}
+
+.options{display:grid;gap:10px}
+.opt{padding:14px 16px;background:rgba(15,23,42,.5);border:2px solid rgba(99,102,241,.15);border-radius:12px;cursor:pointer;transition:.2s;font-size:15px;text-align:left;display:flex;align-items:center;gap:10px}
+.opt:hover{border-color:#818cf8;background:rgba(99,102,241,.08)}
+.opt.selected{border-color:#818cf8;background:rgba(99,102,241,.15)}
+.opt-label{width:28px;height:28px;border-radius:8px;background:rgba(99,102,241,.2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#a5b4fc;flex-shrink:0}
+.opt.selected .opt-label{background:#6366f1;color:#fff}
+
+.nav-btns{display:flex;justify-content:space-between;margin-top:20px;gap:10px;flex-wrap:wrap}
+.q-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.q-dot{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:rgba(99,102,241,.1);color:#94a3b8;cursor:pointer;transition:.15s;border:1px solid transparent}
+.q-dot.answered{background:rgba(99,102,241,.25);color:#c4b5fd;border-color:rgba(99,102,241,.3)}
+.q-dot.current{background:#6366f1;color:#fff}
+
+/* Results */
+.score-circle{width:140px;height:140px;border-radius:50%;background:conic-gradient(#6366f1 var(--pct),rgba(99,102,241,.15) var(--pct));display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.score-inner{width:110px;height:110px;border-radius:50%;background:#1e293b;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-val{font-size:32px;font-weight:900;color:#fff}
+.score-lbl{font-size:12px;color:#94a3b8}
+
+.result-item{display:flex;gap:12px;padding:12px;border-radius:10px;margin-bottom:8px;align-items:flex-start;font-size:14px}
+.result-item.correct{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2)}
+.result-item.wrong{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2)}
+.r-icon{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;font-weight:700}
+.correct .r-icon{background:rgba(34,197,94,.2);color:#4ade80}
+.wrong .r-icon{background:rgba(239,68,68,.2);color:#f87171}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:rgba(99,102,241,.15);color:#a5b4fc;padding:10px 8px;text-align:left;font-weight:700;position:sticky;top:0}
+td{padding:8px;border-bottom:1px solid rgba(99,102,241,.08);color:#cbd5e1}
+tr:hover td{background:rgba(99,102,241,.05)}
+.tbl-wrap{max-height:400px;overflow:auto;border-radius:12px;border:1px solid rgba(99,102,241,.15)}
+
+.timer{font-size:13px;color:#94a3b8;display:flex;align-items:center;gap:4px}
+
+.inline-confirm{display:flex;gap:8px;align-items:center;font-size:13px;color:#fca5a5}
+
+@media(max-width:600px){
+  .app{padding:10px}
+  .card{padding:16px}
+  .logo h1{font-size:22px}
+  .q-word{font-size:18px}
+  .opt{padding:11px 12px;font-size:14px}
+  .q-dot{width:28px;height:28px;font-size:11px}
+  table{font-size:11px}
+  th,td{padding:6px 4px}
+}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app" id="app">
+   <!-- SCREEN: Login -->
+   <div class="screen active" id="scrLogin">
+    <div class="logo">
+     <h1 id="elTitle">Trắc Nghiệm Tiếng Anh 9</h1>
+     <p id="elSubtitle">Unit 4 - Past Continuous Grammar</p>
+    </div>
+    <div class="card card-glow">
+     <div class="field">
+      <label>👤 Họ và tên</label> <input type="text" id="inpName" placeholder="Nhập họ tên của bạn...">
+     </div>
+     <div class="field">
+      <label>🏫 Lớp</label> <input type="text" id="inpClass" placeholder="Ví dụ: 9A1">
+     </div>
+     <div id="loginErr" style="color:#f87171;font-size:13px;margin-bottom:12px;display:none"></div><button class="btn btn-primary" style="width:100%" onclick="startQuiz()">🚀 Bắt đầu làm bài</button>
+     <div style="text-align:center;margin-top:16px">
+      <button class="btn btn-secondary" onclick="showScreen('scrHistory')">📊 Xem bảng tổng hợp</button>
+     </div>
+    </div>
+   </div><!-- SCREEN: Quiz -->
+   <div class="screen" id="scrQuiz">
+    <div class="logo">
+     <h1 id="elTitle2">Trắc Nghiệm Tiếng Anh 9</h1>
+    </div>
+    <div class="card">
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:4px">
+      <span class="timer" id="timerDisplay">⏱ 00:00</span> <span class="q-counter" id="answeredCount">0/50 đã trả lời</span>
+     </div>
+     <div class="progress-bar">
+      <div class="progress-fill" id="progFill" style="width:0%"></div>
+     </div>
+     <div class="q-header">
+      <span class="q-num" id="qNum">Câu 1</span> <span class="q-counter" id="qTotal">1 / 50</span>
+     </div>
+     <div class="q-word" id="qWord"></div>
+     <div class="options" id="optBox"></div>
+     <div class="nav-btns">
+      <button class="btn btn-secondary" id="btnPrev" onclick="navQ(-1)">← Trước</button> <button class="btn btn-secondary" id="btnNext" onclick="navQ(1)">Tiếp →</button> <button class="btn btn-primary" id="btnSubmit" onclick="confirmSubmit()">📝 Nộp bài</button>
+     </div>
+     <div id="submitConfirm" style="display:none;margin-top:12px" class="inline-confirm">
+      <span>Bạn chắc chắn nộp bài?</span> <button class="btn btn-primary" style="padding:6px 16px;font-size:13px" onclick="submitQuiz()">Nộp</button> <button class="btn btn-secondary" style="padding:6px 16px;font-size:13px" onclick="document.getElementById('submitConfirm').style.display='none'">Hủy</button>
+     </div>
+     <details style="margin-top:16px">
+      <summary style="cursor:pointer;color:#818cf8;font-size:13px;font-weight:700">📋 Danh sách câu hỏi</summary>
+      <div class="q-grid" id="qGrid"></div>
+     </details>
+    </div>
+   </div><!-- SCREEN: Results -->
+   <div class="screen" id="scrResult">
+    <div class="logo">
+     <h1 id="elTitle3">Kết Quả</h1>
+    </div>
+    <div class="card card-glow" style="text-align:center;margin-bottom:16px">
+     <p style="font-size:14px;color:#94a3b8;margin-bottom:8px" id="resName"></p>
+     <div class="score-circle" id="scoreCircle">
+      <div class="score-inner"><span class="score-val" id="scoreVal">0</span><span class="score-lbl">điểm / 10</span>
+      </div>
+     </div>
+     <p style="font-size:18px;font-weight:800;color:#c4b5fd" id="resCorrect"></p>
+     <p style="font-size:13px;color:#94a3b8;margin-top:4px" id="resTime"></p>
+     <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="resetQuiz()">🔄 Làm lại</button> <button class="btn btn-secondary" onclick="showScreen('scrHistory')">📊 Bảng tổng hợp</button>
+     </div>
+    </div>
+    <div class="card" id="resDetails"></div>
+   </div><!-- SCREEN: History -->
+   <div class="screen" id="scrHistory">
+    <div class="logo">
+     <h1 id="elTitle4">Bảng Tổng Hợp Kết Quả</h1>
+    </div>
+    <div class="card">
+     <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+      <button class="btn btn-secondary" onclick="showScreen('scrLogin')">← Quay lại</button> <button class="btn btn-danger" id="btnClearHist" onclick="confirmClear()">🗑 Xóa bảng</button>
+     </div>
+     <div id="clearConfirm" style="display:none;margin-bottom:12px" class="inline-confirm">
+      <span>Xóa toàn bộ kết quả?</span> <button class="btn btn-danger" style="padding:6px 16px;font-size:13px" onclick="clearHistory()">Xóa</button> <button class="btn btn-secondary" style="padding:6px 16px;font-size:13px" onclick="document.getElementById('clearConfirm').style.display='none'">Hủy</button>
+     </div>
+     <div id="histContent"></div>
+    </div>
+   </div>
+  </div>
+  <script>
+// === GRAMMAR QUESTIONS DATA ===
+const GRAMMAR_QUESTIONS = [
+  {
+    question: "While I _____ a book, the phone rang.",
+    options: ["was reading", "read", "am reading", "reading"],
+    correct: 0
+  },
+  {
+    question: "When she _____ to school, it started to rain.",
+    options: ["walks", "is walking", "was walking", "walked"],
+    correct: 2
+  },
+  {
+    question: "We _____ dinner when the guests arrived.",
+    options: ["have", "were having", "had", "are having"],
+    correct: 1
+  },
+  {
+    question: "What _____ you _____ when I called you?",
+    options: ["are / doing", "were / doing", "do / do", "will / do"],
+    correct: 1
+  },
+  {
+    question: "They _____ TV while their children _____ outside.",
+    options: ["watched / played", "were watching / were playing", "watch / play", "are watching / are playing"],
+    correct: 1
+  },
+  {
+    question: "While Tom _____ the garden, he found an old coin.",
+    options: ["is digging", "was digging", "digs", "has dug"],
+    correct: 1
+  },
+  {
+    question: "As I _____ along the street, I saw my old friend.",
+    options: ["was walking", "walk", "walked", "am walking"],
+    correct: 0
+  },
+  {
+    question: "When the accident _____, we _____ in the car.",
+    options: ["happened / were sitting", "was happening / sat", "happens / sit", "had happened / were sitting"],
+    correct: 0
+  },
+  {
+    question: "She _____ her homework when her mother asked her to help.",
+    options: ["was doing", "did", "does", "has done"],
+    correct: 0
+  },
+  {
+    question: "While I _____ in the garden, it suddenly started raining.",
+    options: ["was working", "work", "worked", "am working"],
+    correct: 0
+  },
+  {
+    question: "When you _____ into the room, everyone _____ silent.",
+    options: ["came / were", "come / are", "were coming / were", "came / was"],
+    correct: 0
+  },
+  {
+    question: "They _____ football when the thunderstorm hit.",
+    options: ["were playing", "are playing", "play", "played"],
+    correct: 0
+  },
+  {
+    question: "What _____ the children _____ when they saw the elephant?",
+    options: ["were / doing", "are / doing", "do / do", "did / do"],
+    correct: 0
+  },
+  {
+    question: "While she _____ the dishes, her brother _____ music.",
+    options: ["was washing / was listening", "washes / listens", "washed / listened", "is washing / is listening"],
+    correct: 0
+  },
+  {
+    question: "When the fire started, people _____ from the building.",
+    options: ["run", "were running", "ran", "are running"],
+    correct: 1
+  },
+  {
+    question: "I _____ a shower when the power cut happened.",
+    options: ["was having", "have", "had", "am having"],
+    correct: 0
+  },
+  {
+    question: "As we _____ through the forest, we heard a strange noise.",
+    options: ["were walking", "walk", "walked", "are walking"],
+    correct: 0
+  },
+  {
+    question: "When she arrived, we _____ dinner.",
+    options: ["eat", "were eating", "ate", "are eating"],
+    correct: 1
+  },
+  {
+    question: "While Tom _____ his homework, his sister _____ TV.",
+    options: ["was doing / was watching", "does / watches", "did / watched", "is doing / is watching"],
+    correct: 0
+  },
+  {
+    question: "What _____ you _____ at 8 p.m. last night?",
+    options: ["were / doing", "are / doing", "do / do", "did / do"],
+    correct: 0
+  },
+  {
+    question: "When it started snowing, the children _____ outside.",
+    options: ["were playing", "are playing", "play", "played"],
+    correct: 0
+  },
+  {
+    question: "While I _____ the letter, the postman arrived.",
+    options: ["was writing", "write", "wrote", "am writing"],
+    correct: 0
+  },
+  {
+    question: "They _____ when the earthquake occurred.",
+    options: ["slept", "were sleeping", "sleep", "are sleeping"],
+    correct: 1
+  },
+  {
+    question: "As the sun _____ down, the sky _____ beautiful colors.",
+    options: ["was going / was turning", "goes / turns", "went / turned", "is going / is turning"],
+    correct: 0
+  },
+  {
+    question: "When you called, I _____ to music.",
+    options: ["was listening", "listen", "listened", "am listening"],
+    correct: 0
+  },
+  {
+    question: "While the teacher _____ the lesson, students _____ notes.",
+    options: ["was explaining / were taking", "explains / take", "explained / took", "is explaining / are taking"],
+    correct: 0
+  },
+  {
+    question: "They _____ the house when the guests _____ at the door.",
+    options: ["were cleaning / knocked", "clean / knocking", "cleaned / knocked", "are cleaning / knock"],
+    correct: 0
+  },
+  {
+    question: "When I _____ to the office, my boss _____ already there.",
+    options: ["was arriving / was", "arrived / was", "arrive / is", "am arriving / is"],
+    correct: 1
+  },
+  {
+    question: "What _____ the baby _____ when you entered the room?",
+    options: ["was / doing", "is / doing", "did / do", "does / do"],
+    correct: 0
+  },
+  {
+    question: "While she _____ the letter, she _____ the news on the radio.",
+    options: ["was reading / heard", "reads / hears", "read / heard", "is reading / hears"],
+    correct: 0
+  },
+  {
+    question: "As we _____ down the stairs, we _____ a loud noise.",
+    options: ["were walking / heard", "walk / hear", "walked / heard", "are walking / hear"],
+    correct: 0
+  },
+  {
+    question: "When the guests _____, we _____ the table for dinner.",
+    options: ["arrived / were setting", "were arriving / set", "arrive / are setting", "were arriving / were setting"],
+    correct: 0
+  },
+  {
+    question: "I _____ a dream when the alarm clock _____ off.",
+    options: ["was having / went", "have / goes", "had / had gone", "am having / goes"],
+    correct: 0
+  },
+  {
+    question: "While the band _____, everyone _____ and dancing.",
+    options: ["was playing / was singing", "plays / sings", "played / sang", "is playing / is singing"],
+    correct: 0
+  },
+  {
+    question: "When he arrived, it _____ heavily.",
+    options: ["was raining", "rains", "rained", "is raining"],
+    correct: 0
+  },
+  {
+    question: "They _____ their car when the accident _____ place.",
+    options: ["were washing / took", "wash / took", "washed / take", "are washing / takes"],
+    correct: 0
+  },
+  {
+    question: "While I _____ the house, I _____ my lost keys.",
+    options: ["was cleaning / found", "clean / find", "cleaned / found", "am cleaning / find"],
+    correct: 0
+  },
+  {
+    question: "As she _____ into the window, she _____ her friend outside.",
+    options: ["was looking / saw", "looks / sees", "looked / saw", "is looking / sees"],
+    correct: 0
+  },
+  {
+    question: "When the police _____, the thieves _____ away.",
+    options: ["arrived / were running", "were arriving / ran", "arrive / run", "were arriving / were running"],
+    correct: 0
+  },
+  {
+    question: "What _____ the students _____ during the break?",
+    options: ["were / doing", "are / doing", "do / do", "did / do"],
+    correct: 0
+  },
+  {
+    question: "I _____ TV when someone _____ at the door.",
+    options: ["was watching / knocked", "watch / knocks", "watched / knocked", "am watching / knocks"],
+    correct: 0
+  },
+  {
+    question: "While we _____ in the park, it suddenly _____ to snow.",
+    options: ["were sitting / began", "sit / begins", "sat / began", "are sitting / begins"],
+    correct: 0
+  },
+  {
+    question: "When the movie _____, the lights _____ out.",
+    options: ["started / went", "was starting / were going", "starts / go", "was starting / went"],
+    correct: 0
+  },
+  {
+    question: "She _____ a shower when the fire alarm _____ off.",
+    options: ["was taking / went", "takes / goes", "took / went", "is taking / goes"],
+    correct: 0
+  },
+  {
+    question: "As the wind _____ harder, the trees _____ back and forth.",
+    options: ["was blowing / were swaying", "blows / sways", "blew / swayed", "is blowing / is swaying"],
+    correct: 0
+  },
+  {
+    question: "When you _____ the news, what _____ you _____?",
+    options: ["heard / were / doing", "hear / are / doing", "heard / did / do", "were hearing / are / doing"],
+    correct: 0
+  },
+  {
+    question: "They _____ cards when the power _____ off.",
+    options: ["were playing / went", "play / goes", "played / went", "are playing / goes"],
+    correct: 0
+  },
+  {
+    question: "While the chef _____ the meal, the waiter _____ the tables.",
+    options: ["was preparing / was setting", "prepares / sets", "prepared / set", "is preparing / is setting"],
+    correct: 0
+  },
+  {
+    question: "When the lightning _____, we _____ outside.",
+    options: ["flashed / were standing", "flashes / stand", "flashed / stood", "was flashing / were standing"],
+    correct: 0
+  },
+  {
+    question: "I _____ my work when my friend _____ to visit me.",
+    options: ["was finishing / came", "finish / comes", "finished / came", "am finishing / comes"],
+    correct: 0
+  },
+  {
+    question: "As we _____ the museum, we _____ an interesting exhibition.",
+    options: ["were touring / discovered", "tour / discover", "toured / discovered", "are touring / discover"],
+    correct: 0
+  }
+];
+
+const TOTAL = 50;
+
+let questions = [];
+let answers = [];
+let currentQ = 0;
+let timerInterval;
+let startTime;
+let studentName = '';
+let studentClass = '';
+
+// Config
+const defaultConfig = {
+  quiz_title: 'Trắc Nghiệm Tiếng Anh 9',
+  subtitle: 'Unit 4 - Vocabulary',
+  background_color: '#0f172a',
+  surface_color: '#1e293b',
+  text_color: '#e2e8f0',
+  primary_color: '#6366f1',
+  accent_color: '#c084fc'
+};
+
+function applyConfig(cfg) {
+  const t = cfg.quiz_title || defaultConfig.quiz_title;
+  const s = cfg.subtitle || defaultConfig.subtitle;
+  ['elTitle','elTitle2','elTitle3','elTitle4'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = t;
+  });
+  const sub = document.getElementById('elSubtitle');
+  if (sub) sub.textContent = s;
+}
+
+if (window.elementSdk) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (cfg) => applyConfig(cfg),
+    mapToCapabilities: (cfg) => ({
+      recolorables: [
+        {get:()=>cfg.background_color||defaultConfig.background_color,set:v=>{cfg.background_color=v;window.elementSdk.setConfig({background_color:v})}},
+        {get:()=>cfg.surface_color||defaultConfig.surface_color,set:v=>{cfg.surface_color=v;window.elementSdk.setConfig({surface_color:v})}},
+        {get:()=>cfg.text_color||defaultConfig.text_color,set:v=>{cfg.text_color=v;window.elementSdk.setConfig({text_color:v})}},
+        {get:()=>cfg.primary_color||defaultConfig.primary_color,set:v=>{cfg.primary_color=v;window.elementSdk.setConfig({primary_color:v})}},
+        {get:()=>cfg.accent_color||defaultConfig.accent_color,set:v=>{cfg.accent_color=v;window.elementSdk.setConfig({accent_color:v})}}
+      ],
+      borderables: [],
+      fontEditable: undefined,
+      fontSizeable: undefined
+    }),
+    mapToEditPanelValues: (cfg) => new Map([
+      ['quiz_title', cfg.quiz_title || defaultConfig.quiz_title],
+      ['subtitle', cfg.subtitle || defaultConfig.subtitle]
+    ])
+  });
+}
+
+// === HELPERS ===
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'scrHistory') renderHistory();
+}
+
+// === GENERATE QUIZ ===
+function generateQuiz() {
+  // Shuffle questions and take first TOTAL
+  const shuffled = shuffle([...GRAMMAR_QUESTIONS]);
+  questions = shuffled.slice(0, TOTAL);
+  
+  // Create quiz items with randomized options
+  questions = questions.map(q => {
+    const optArray = [...q.options];
+    const correctOpt = optArray[q.correct];
+    const shuffledOpts = shuffle(optArray);
+    const newCorrectIdx = shuffledOpts.indexOf(correctOpt);
+    
+    return {
+      question: q.question,
+      options: shuffledOpts,
+      correct: newCorrectIdx
+    };
+  });
+  
+  answers = new Array(TOTAL).fill(null);
+}
+
+// === START QUIZ ===
+function startQuiz() {
+  const name = document.getElementById('inpName').value.trim();
+  const cls = document.getElementById('inpClass').value.trim();
+  const err = document.getElementById('loginErr');
+  if (!name || !cls) {
+    err.textContent = '⚠ Vui lòng nhập đầy đủ họ tên và lớp!';
+    err.style.display = 'block';
+    return;
+  }
+  err.style.display = 'none';
+  studentName = name;
+  studentClass = cls;
+  generateQuiz();
+  currentQ = 0;
+  startTime = Date.now();
+  timerInterval = setInterval(updateTimer, 1000);
+  showScreen('scrQuiz');
+  renderQ();
+  buildGrid();
+}
+
+function updateTimer() {
+  const s = Math.floor((Date.now() - startTime) / 1000);
+  const m = Math.floor(s / 60);
+  const ss = s % 60;
+  document.getElementById('timerDisplay').textContent = `⏱ ${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+}
+
+// === RENDER QUESTION ===
+function renderQ() {
+  const q = questions[currentQ];
+  document.getElementById('qNum').textContent = `Câu ${currentQ + 1}`;
+  document.getElementById('qTotal').textContent = `${currentQ + 1} / ${TOTAL}`;
+  document.getElementById('qWord').textContent = q.question;
+  document.getElementById('progFill').style.width = `${((currentQ + 1) / TOTAL) * 100}%`;
+
+  const answered = answers.filter(a => a !== null).length;
+  document.getElementById('answeredCount').textContent = `${answered}/${TOTAL} đã trả lời`;
+
+  const box = document.getElementById('optBox');
+  const labels = ['A','B','C','D'];
+  box.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'opt' + (answers[currentQ] === i ? ' selected' : '');
+    div.innerHTML = `<span class="opt-label">${labels[i]}</span><span>${opt}</span>`;
+    div.onclick = () => selectOpt(i);
+    box.appendChild(div);
+  });
+
+  document.getElementById('btnPrev').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+  document.getElementById('btnNext').textContent = currentQ === TOTAL - 1 ? 'Câu cuối' : 'Tiếp →';
+  if (currentQ === TOTAL - 1) document.getElementById('btnNext').style.visibility = 'hidden';
+  else document.getElementById('btnNext').style.visibility = 'visible';
+
+  updateGrid();
+}
+
+function selectOpt(i) {
+  answers[currentQ] = i;
+  renderQ();
+}
+
+function navQ(dir) {
+  const next = currentQ + dir;
+  if (next >= 0 && next < TOTAL) { currentQ = next; renderQ(); }
+}
+
+function buildGrid() {
+  const grid = document.getElementById('qGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'q-dot';
+    d.textContent = i + 1;
+    d.onclick = () => { currentQ = i; renderQ(); };
+    grid.appendChild(d);
+  }
+}
+
+function updateGrid() {
+  const dots = document.getElementById('qGrid').children;
+  for (let i = 0; i < TOTAL; i++) {
+    let cls = 'q-dot';
+    if (i === currentQ) cls += ' current';
+    else if (answers[i] !== null) cls += ' answered';
+    dots[i].className = cls;
+  }
+}
+
+// === SUBMIT ===
+function confirmSubmit() {
+  document.getElementById('submitConfirm').style.display = 'flex';
+}
+
+function submitQuiz() {
+  clearInterval(timerInterval);
+  const elapsed = Date.now() - startTime;
+  const mins = Math.floor(elapsed / 60000);
+  const secs = Math.floor((elapsed % 60000) / 1000);
+  const timeStr = `${mins} phút ${secs} giây`;
+
+  let correct = 0;
+  questions.forEach((q, i) => { if (answers[i] === q.correct) correct++; });
+  const score = Math.round((correct / TOTAL) * 100) / 10;
+
+  // Save
+  const records = JSON.parse(localStorage.getItem('eq9_results') || '[]');
+  records.push({
+    name: studentName,
+    cls: studentClass,
+    correct,
+    total: TOTAL,
+    score: score.toFixed(1),
+    time: new Date().toLocaleString('vi-VN'),
+    duration: timeStr
+  });
+  localStorage.setItem('eq9_results', JSON.stringify(records));
+
+  // Show results
+  showScreen('scrResult');
+  document.getElementById('resName').textContent = `${studentName} — Lớp ${studentClass}`;
+  document.getElementById('scoreVal').textContent = score.toFixed(1);
+  const pct = (correct / TOTAL) * 100;
+  document.getElementById('scoreCircle').style.setProperty('--pct', pct + '%');
+  document.getElementById('resCorrect').textContent = `${correct} / ${TOTAL} câu đúng`;
+  document.getElementById('resTime').textContent = `⏱ Thời gian: ${timeStr}`;
+
+  // Detail
+  const det = document.getElementById('resDetails');
+  det.innerHTML = '<h3 style="font-size:16px;font-weight:800;color:#c4b5fd;margin-bottom:12px">📝 Chi tiết từng câu</h3>';
+  const labels = ['A','B','C','D'];
+  questions.forEach((q, i) => {
+    const isCorrect = answers[i] === q.correct;
+    const div = document.createElement('div');
+    div.className = 'result-item ' + (isCorrect ? 'correct' : 'wrong');
+    const yourAns = answers[i] !== null ? `${labels[answers[i]]}. ${q.options[answers[i]]}` : 'Chưa trả lời';
+    div.innerHTML = `
+      <span class="r-icon">${isCorrect ? '✓' : '✗'}</span>
+      <div>
+        <div style="font-weight:700;color:#fff">${i+1}. ${q.question}</div>
+        <div style="color:#94a3b8;font-size:13px">Bạn chọn: ${yourAns}</div>
+        ${!isCorrect ? `<div style="color:#4ade80;font-size:13px">Đáp án: ${labels[q.correct]}. ${q.options[q.correct]}</div>` : ''}
+      </div>`;
+    det.appendChild(div);
+  });
+}
+
+// === HISTORY ===
+function renderHistory() {
+  const records = JSON.parse(localStorage.getItem('eq9_results') || '[]');
+  const c = document.getElementById('histContent');
+  if (!records.length) {
+    c.innerHTML = '<p style="text-align:center;color:#64748b;padding:24px">Chưa có kết quả nào.</p>';
+    return;
+  }
+  let html = '<div class="tbl-wrap"><table><thead><tr><th>STT</th><th>Họ tên</th><th>Lớp</th><th>Đúng</th><th>Điểm</th><th>Thời gian nộp</th></tr></thead><tbody>';
+  records.forEach((r, i) => {
+    html += `<tr><td>${i+1}</td><td>${r.name}</td><td>${r.cls}</td><td>${r.correct}/${r.total}</td><td>${r.score}</td><td>${r.time}</td></tr>`;
+  });
+  html += '</tbody></table></div>';
+  c.innerHTML = html;
+}
+
+function confirmClear() {
+  document.getElementById('clearConfirm').style.display = 'flex';
+}
+function clearHistory() {
+  localStorage.removeItem('eq9_results');
+  document.getElementById('clearConfirm').style.display = 'none';
+  renderHistory();
+}
+
+function resetQuiz() {
+  document.getElementById('submitConfirm').style.display = 'none';
+  showScreen('scrLogin');
+}
+
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9efb78d5d4ba04cd',t:'MTc3Njc2NDg5Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
